@@ -1,6 +1,7 @@
 import React from "react";
 import { Linking, Pressable, StyleSheet, View } from "react-native";
 import { FontAwesome6 } from "@expo/vector-icons";
+import { useResponsive } from "../responsive";
 
 const SOCIAL_LINKS = [
   { name: "Instagram", href: "https://www.instagram.com/", color: "#c13584", icon: "instagram" },
@@ -10,10 +11,19 @@ const SOCIAL_LINKS = [
   { name: "X / Twitter", href: "https://x.com/", color: "#111111", icon: "x-twitter" },
 ] as const;
 
-/** Floating social buttons on the right edge. Same sizes as .social-rail in pacific_web. */
+/**
+ * Floating social buttons on the right edge. Same rules as .social-rail in pacific_web:
+ *   phone    12px from the edge, 12px below the screen's middle
+ *   tablet   12px from the edge, in the middle
+ *   desktop  2% of the width from the edge (10px to 24px), in the middle
+ */
 export function SocialRail() {
+  const { width, bp } = useResponsive();
+  const right = bp === "desktop" ? Math.min(24, Math.max(10, width * 0.02)) : 12;
+  const top = bp === "phone" ? 24 : 0; // the column is centred, so 24 moves it down by 12
+
   return (
-    <View style={styles.rail} pointerEvents="box-none">
+    <View style={[styles.rail, { right, top }]} pointerEvents="box-none">
       {SOCIAL_LINKS.map((link) => (
         <Pressable
           key={link.name}
@@ -38,9 +48,7 @@ export function SocialRail() {
 const styles = StyleSheet.create({
   rail: {
     position: "absolute",
-    top: 0,
     bottom: 0,
-    right: 12,
     justifyContent: "center",
     gap: 8,
   },

@@ -297,7 +297,6 @@ export default function App() {
               onToast={showToast}
             />
           )}
-          <SocialRail />
         </View>
 
         {/* Bottom Tab Bar */}
@@ -324,6 +323,9 @@ export default function App() {
             );
           })}
         </View>
+
+        {/* Outside the body, so it stays put when the announcement bar closes */}
+        <SocialRail />
 
         <SearchModal
           visible={searchOpen}
