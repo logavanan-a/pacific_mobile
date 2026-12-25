@@ -19,6 +19,7 @@ import { SearchModal } from "./src/screens/SearchModal";
 import { PageModal } from "./src/screens/PageModal";
 import { MenuDrawer } from "./src/components/MenuDrawer";
 import { SearchOverlay } from "./src/components/SearchOverlay";
+import { SocialRail } from "./src/components/SocialRail";
 import type { CartItem, MenuItem, Product, TabKey } from "./src/types";
 
 const TABS: Array<{ key: TabKey; label: string; icon: keyof typeof Ionicons.glyphMap; activeIcon: keyof typeof Ionicons.glyphMap }> = [
@@ -296,6 +297,7 @@ export default function App() {
               onToast={showToast}
             />
           )}
+          <SocialRail />
         </View>
 
         {/* Bottom Tab Bar */}
